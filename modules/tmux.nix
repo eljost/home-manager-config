@@ -36,7 +36,9 @@
       # pane is resized the change is never propagated to opencode.
       # The hook below explicitly sends the SIGWINCH (window size changed)
       # signal to the opencode TUI.
-      set-hook -g window-layout-changed 'run-shell -b "pkill -WINCH -f \"bin/opencode( |$)\""'
+      # Errors are suppressed via || true.
+      set-hook -g window-layout-changed 'run-shell -b "pkill -WINCH -f \"bin/opencode( |$)\" || true"'
+set-hook -g client-resized        'run-shell -b "pkill -WINCH -f \"bin/opencode( |$)\" || true"'
     '';
   };
 }
