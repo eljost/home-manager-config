@@ -30,6 +30,13 @@
       # Enable clipboard access in opencode
       set -g allow-passthrough on
       set -g set-clipboard on
+
+      # When running opencode inside a bubblewrap sandbox it gets decoupled
+      # from the terminal and it get its own terminal session. When a tmux
+      # pane is resized the change is never propagated to opencode.
+      # The hook below explicitly sends the SIGWINCH (window size changed)
+      # signal to the opencode TUI.
+      set-hook -g window-layout-changed 'run-shell -b "pkill -WINCH -f \"bin/opencode( |$)\""'
     '';
   };
 }
