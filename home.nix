@@ -11,6 +11,7 @@ pkgs,
     ./modules/git.nix
     ./modules/emacs.nix
     ./modules/lisp.nix
+    ./modules/yazi.nix
   ];
 
   home.stateVersion = "26.05";

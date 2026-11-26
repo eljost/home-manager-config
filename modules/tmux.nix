@@ -39,6 +39,10 @@
       # Errors are suppressed via || true.
       set-hook -g window-layout-changed 'run-shell -b "pkill -WINCH -f \"bin/opencode( |$)\" || true"'
 set-hook -g client-resized        'run-shell -b "pkill -WINCH -f \"bin/opencode( |$)\" || true"'
+
+      set -g allow-passthrough on
+      set -ga update-environment TERM
+      set -ga update-environment TERM_PROGRAM
     '';
   };
 }
