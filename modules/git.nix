@@ -17,4 +17,9 @@
     gd = "git diff";
     gca = "git commit --all";
   };
+
+  programs.lazygit = {
+    enable = true;
+    enableBashIntegration = true;
+  };
 }
