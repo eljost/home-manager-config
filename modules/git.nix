@@ -33,6 +33,7 @@
     gs = "git status";
     gd = "git diff";
     gca = "git commit --all";
+    glo = "git log --oneline";
   };
 
   programs.lazygit = {
