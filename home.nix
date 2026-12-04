@@ -31,6 +31,14 @@ pkgs,
     bat.enable = true;
     difftastic.enable = true;
 
+    zoxide = {
+      enable = true;
+      enableBashIntegration = true;
+    };
+
+    # Required for interactive `zi` picker
+    fzf.enable = true;
+
     direnv = {
       enable = true;
       enableBashIntegration = true;
