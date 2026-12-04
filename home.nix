@@ -30,6 +30,7 @@ pkgs,
     # Alternatives to cat and diff
     bat.enable = true;
     difftastic.enable = true;
+    ripgrep.enable = true;
 
     zoxide = {
       enable = true;
